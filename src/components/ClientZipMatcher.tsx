@@ -19,7 +19,7 @@ export function ClientZipMatcher() {
       <div className="bg-[#090D16] text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
-            <span>⚡ Real-Time ZIP Dispatch</span>
+            <span>⚡ On-Demand Instant Match • Live Tracking</span>
             <span>•</span>
             <span>Independently Verified Servers</span>
           </div>
@@ -98,17 +98,17 @@ export function ClientZipMatcher() {
       {/* How First-to-Accept Works */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
-          <div className="text-xs font-black uppercase text-blue-600">1. Instant Upfront Rate</div>
+          <div className="text-xs font-black uppercase text-blue-600">1. 1-Click Upfront Quote</div>
           <div className="text-base font-black text-slate-900">No Waiting for Callbacks</div>
           <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—with direct local pricing.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
-          <div className="text-xs font-black uppercase text-emerald-600">2. First-to-Accept Broadcast</div>
+          <div className="text-xs font-black uppercase text-emerald-600">2. On-Demand Instant Match</div>
           <div className="text-base font-black text-slate-900">Fastest Local Acceptance</div>
           <p className="text-xs text-slate-600">Your order alerts all independently verified servers covering that ZIP code simultaneously. The first server to tap Accept locks the job.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
-          <div className="text-xs font-black uppercase text-slate-800">3. 100% Fee Retention</div>
+          <div className="text-xs font-black uppercase text-slate-800">3. Verified Proof of Delivery</div>
           <div className="text-base font-black text-slate-900">Motivated Local Professionals</div>
           <p className="text-xs text-slate-600">Because ServeLink AI takes $0 commission from the serve fee, independently verified servers prioritize your paper immediately.</p>
         </div>
