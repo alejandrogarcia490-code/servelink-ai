@@ -1,13 +1,13 @@
 import { useState } from "react";
 
 const TIER_RATES = {
-  routine: { label: "Routine (72h)", typicalPayout: 45, serveLinkFull: 75 },
-  rush: { label: "Rush (24h)", typicalPayout: 80, serveLinkFull: 135 },
-  sameDay: { label: "Same-Day", typicalPayout: 115, serveLinkFull: 195 },
+  routine: { label: "Routine (72h)", typicalLabel: "$15–$30", typicalPayout: 20, serveLinkFull: 75, pctMore: 275 },
+  rush: { label: "Rush (24h)", typicalLabel: "$30–$40", typicalPayout: 35, serveLinkFull: 135, pctMore: 286 },
+  sameDay: { label: "Same-Day", typicalLabel: "$45–$55", typicalPayout: 50, serveLinkFull: 195, pctMore: 290 },
 };
 
 export function ServerOnboarding() {
-  const [tier, setTier] = useState<"routine" | "rush" | "sameDay">("rush");
+  const [tier, setTier] = useState<"routine" | "rush" | "sameDay">("routine");
   const current = TIER_RATES[tier];
   const extraPerServe = current.serveLinkFull - current.typicalPayout;
   const typicalPct = Math.round((current.typicalPayout / current.serveLinkFull) * 100);
@@ -26,18 +26,20 @@ export function ServerOnboarding() {
             You do the driving, the knocking, and the waiting. Keep what you actually earn.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base">
-            You pay for your annual license, surety bond, certification exams, gas, and vehicle upkeep—and you take the risks at the front door with evasive servees. Yet someone behind a desk takes the lion's share. ServeLink AI puts independent servers back in control so you keep <strong>every dollar of your Routine, Rush, and Same-Day fees</strong>.
+            You pay for your annual license, surety bond, certification exams, gas, and vehicle upkeep—and you take the risks at the front door with evasive servees. Yet agencies routinely pay field servers just <strong>$15 to $30</strong> while keeping the rest. ServeLink AI puts independent servers back in control so you keep <strong>every dollar of your Routine, Rush, and Same-Day fees</strong>.
           </p>
           <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-xs sm:text-sm text-amber-300 font-bold">
             ✓ Total Win-Win: Keep working with all your existing agencies and law firm clients—use ServeLink AI to add direct, zero-commission serves right along your daily route.
           </div>
         </div>
 
-        {/* Per-Serve Gold Vertical Bar Comparison (No Slider Line) */}
+        {/* Per-Serve Gold Vertical Bar Comparison with Approximate % Increase */}
         <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-black uppercase tracking-wider text-amber-400">Per-Serve Take-Home</span>
-            <span className="text-[11px] font-bold text-slate-400">Select priority:</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-black">
+              ~{current.pctMore}% More Per Serve
+            </span>
           </div>
 
           {/* Priority Tabs: Routine / Rush / Same-Day */}
@@ -58,17 +60,17 @@ export function ServerOnboarding() {
           <div className="grid grid-cols-2 gap-4 pt-1">
             {/* Left Vertical Bar */}
             <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 flex flex-col justify-between">
-              <div className="text-[11px] font-bold text-slate-400 text-center mb-2">Typical Payout</div>
-              <div className="h-40 w-full bg-slate-900 rounded-lg border border-dashed border-slate-700 flex flex-col justify-end overflow-hidden">
+              <div className="text-[11px] font-bold text-slate-400 text-center mb-2">Typical Agency Pay</div>
+              <div className="h-44 w-full bg-slate-900 rounded-lg border border-dashed border-slate-700 flex flex-col justify-end overflow-hidden">
                 <div className="flex-1 flex items-center justify-center text-[10px] font-bold text-slate-500 px-2 text-center">
-                  Taken Before You Get Paid
+                  Kept by Agency (~{100 - typicalPct}%)
                 </div>
                 <div
                   style={{ height: typicalPct + "%" }}
                   className="w-full bg-slate-600 flex flex-col items-center justify-center p-1 transition-all duration-300"
                 >
-                  <span className="text-sm font-black text-white">${current.typicalPayout}</span>
-                  <span className="text-[10px] text-slate-200">Per Serve</span>
+                  <span className="text-xs sm:text-sm font-black text-white">{current.typicalLabel}</span>
+                  <span className="text-[9px] text-slate-200">Avg. Paid to You</span>
                 </div>
               </div>
             </div>
@@ -76,9 +78,12 @@ export function ServerOnboarding() {
             {/* Right Vertical Bar: Warm Gold (Earned Value) */}
             <div className="rounded-xl bg-amber-950/30 border border-amber-400/50 p-3.5 flex flex-col justify-between">
               <div className="text-[11px] font-extrabold text-amber-300 text-center mb-2">ServeLink AI (100%)</div>
-              <div className="h-40 w-full bg-gradient-to-t from-amber-500 to-amber-300 rounded-lg shadow-lg flex flex-col items-center justify-center p-2 text-slate-950">
-                <span className="text-2xl font-black">${current.serveLinkFull}</span>
+              <div className="h-44 w-full bg-gradient-to-t from-amber-500 to-amber-300 rounded-lg shadow-lg flex flex-col items-center justify-center p-2 text-slate-950">
+                <span className="text-2xl sm:text-3xl font-black">${current.serveLinkFull}</span>
                 <span className="text-[11px] font-extrabold uppercase tracking-wide mt-0.5">100% Yours</span>
+                <span className="mt-1.5 px-2 py-0.5 rounded-full bg-slate-950/15 text-[10px] font-black">
+                  ~{current.pctMore}% More Pay
+                </span>
               </div>
             </div>
           </div>
@@ -86,10 +91,10 @@ export function ServerOnboarding() {
           <div className="rounded-xl bg-slate-950 p-3.5 border border-amber-400/30 flex items-center justify-between gap-2">
             <div>
               <div className="text-[11px] font-bold text-slate-400">Extra Kept on Just ONE {current.label}</div>
-              <div className="text-2xl font-black text-amber-400">+${extraPerServe} / serve</div>
+              <div className="text-xl sm:text-2xl font-black text-amber-400">+${extraPerServe}/serve <span className="text-xs font-extrabold text-amber-300">(~{current.pctMore}% more)</span></div>
             </div>
-            <div className="text-right text-[11px] text-slate-400 max-w-[140px]">
-              Helps cover your annual license, bond &amp; exam fees
+            <div className="text-right text-[11px] text-slate-400 max-w-[130px]">
+              Covers annual license, bond &amp; exam fees fast
             </div>
           </div>
         </div>
