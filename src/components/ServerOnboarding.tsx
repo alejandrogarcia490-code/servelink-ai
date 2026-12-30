@@ -16,14 +16,14 @@ export function ServerOnboarding() {
             <span>$0 Per-Job Commission</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Stop giving 40% of your serve fees to forwarding companies.
+            You do the driving, the knocking, and the waiting. Keep what you actually earn.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base">
-            Claim your local ZIP codes on ServeLink AI. When a law firm or client posts a serve in your area, all verified servers covering that ZIP get notified simultaneously—first to accept wins the job and keeps <strong>100% of the rate</strong>.
+            Tired of grinding out difficult serves for a fraction of the fee while someone behind a desk takes the lion's share? ServeLink AI puts independent servers back in control—claim your local ZIP codes, accept jobs first, and keep <strong>every dollar of your serve fee</strong>.
           </p>
         </div>
 
-        {/* Interactive 100% Fee Retention Calculator */}
+        {/* Interactive Take-Home Difference Calculator */}
         <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="text-xs font-black uppercase tracking-wider text-emerald-400">100% Fee Retention Calculator</div>
           <div>
@@ -41,7 +41,7 @@ export function ServerOnboarding() {
             />
           </div>
           <div className="rounded-xl bg-slate-950 p-4 border border-slate-800 space-y-1">
-            <div className="text-xs text-slate-400">Extra Fees Kept vs. Forwarding Companies (~$35/job cut):</div>
+            <div className="text-xs text-slate-400">Estimated Annual Income Kept When Zero Commission Is Taken:</div>
             <div className="text-3xl font-black text-emerald-400">+${annualSaved.toLocaleString()}/yr</div>
             <div className="text-[11px] text-slate-400">Pays for your monthly ZIP territory plan in 1–2 serves.</div>
           </div>
