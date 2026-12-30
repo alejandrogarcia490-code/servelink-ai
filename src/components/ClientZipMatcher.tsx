@@ -19,7 +19,7 @@ export function ClientZipMatcher() {
       <div className="bg-[#090D16] text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
-            <span>⚡ Uber-Style First-to-Accept Dispatch</span>
+            <span>⚡ Real-Time ZIP Dispatch</span>
             <span>•</span>
             <span>Independently Verified Servers</span>
           </div>
