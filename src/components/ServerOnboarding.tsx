@@ -19,7 +19,7 @@ export function ServerOnboarding() {
             You do the driving, the knocking, and the waiting. Keep what you actually earn.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base">
-            Tired of grinding out difficult serves for a fraction of the fee while someone behind a desk takes the lion's share? ServeLink AI puts independent servers back in control—claim your local ZIP codes, accept jobs first, and keep <strong>every dollar of your serve fee</strong>.
+            You take the risks at the front door, deal with evasive servees, and put the miles on your car—yet someone behind a desk takes the lion's share. ServeLink AI puts independent servers back in control—claim your local ZIP codes, accept jobs first, and keep <strong>every dollar of your serve fee</strong>.
           </p>
         </div>
 
