@@ -21,13 +21,13 @@ export function ClientZipMatcher() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
             <span>⚡ Uber-Style First-to-Accept Dispatch</span>
             <span>•</span>
-            <span>100% Goes to Your Local Server</span>
+            <span>Independently Verified Servers</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Instant local process server dispatch—zero middleman markups.
+            Instant local dispatch with independently verified servers.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Enter your service ZIP code for an instant upfront rate. Your serve broadcasts simultaneously to verified local independent servers—the first available server accepts immediately and keeps 100% of the fee.
+            Enter your service ZIP code for an instant upfront rate. Your serve broadcasts simultaneously to independently verified local servers—the first available server accepts immediately and keeps 100% of the fee.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ export function ClientZipMatcher() {
             <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-xs font-extrabold text-emerald-700">
-                  ✓ Verified Independent Servers Active in ZIP {zip}
+                  ✓ Independently Verified Servers Active in ZIP {zip}
                 </div>
                 <div className="flex items-baseline gap-2 mt-1">
                   <span className="text-3xl sm:text-4xl font-black text-slate-900">${activePrice}</span>
@@ -100,17 +100,17 @@ export function ClientZipMatcher() {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-blue-600">1. Instant Upfront Rate</div>
           <div className="text-base font-black text-slate-900">No Waiting for Callbacks</div>
-          <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—with zero forwarding agency markup.</p>
+          <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—with direct local pricing.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-emerald-600">2. First-to-Accept Broadcast</div>
           <div className="text-base font-black text-slate-900">Fastest Local Acceptance</div>
-          <p className="text-xs text-slate-600">Your order alerts all verified independent servers covering that ZIP code simultaneously. The first server to tap Accept locks the job.</p>
+          <p className="text-xs text-slate-600">Your order alerts all independently verified servers covering that ZIP code simultaneously. The first server to tap Accept locks the job.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-slate-800">3. 100% Fee Retention</div>
-          <div className="text-base font-black text-slate-900">Motivated Independent Servers</div>
-          <p className="text-xs text-slate-600">Because ServeLink AI takes $0 commission from the serve fee, independent servers prioritize your paper immediately.</p>
+          <div className="text-base font-black text-slate-900">Motivated Local Professionals</div>
+          <p className="text-xs text-slate-600">Because ServeLink AI takes $0 commission from the serve fee, independently verified servers prioritize your paper immediately.</p>
         </div>
       </div>
     </section>
