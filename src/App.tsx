@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { ClientZipMatcher } from "./components/ClientZipMatcher";
 import { ServerOnboarding } from "./components/ServerOnboarding";
+import { FounderPulse } from "./components/FounderPulse";
 
 export function App() {
   const [mode, setMode] = useState<"client" | "server">("client");
+  const [showFounderPulse, setShowFounderPulse] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -13,8 +15,9 @@ export function App() {
         {mode === "client" ? <ClientZipMatcher /> : <ServerOnboarding />}
       </main>
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} ServeLink AI (servelinkai.com • getservelink.com) — Direct Process Server Marketplace
+        © {new Date().getFullYear()} ServeLink AI (servelinkai.com • getservelink.com) — Direct Process Server Marketplace • <button type="button" onClick={() => setShowFounderPulse(true)} className="underline hover:text-slate-800 font-semibold cursor-pointer">Founder Pulse</button>
       </footer>
+      {showFounderPulse && <FounderPulse onClose={() => setShowFounderPulse(false)} />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { recordDispatchEvent, recordZipSearch } from "../utils/metricsStore";
 
 const ZIP_RATES: Record<string, { routine: number; rush: number; sameDay: number }> = {
   default: { routine: 75, rush: 135, sameDay: 195 },
@@ -15,7 +16,6 @@ export function ClientZipMatcher() {
 
   return (
     <section className="space-y-8">
-      {/* Obsidian Hero */}
       <div className="bg-[#090D16] text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
@@ -31,7 +31,6 @@ export function ClientZipMatcher() {
           </p>
         </div>
 
-        {/* Single Upfront Quote & Instant Dispatch Card */}
         <div className="mt-7 bg-white text-slate-900 rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4">
@@ -42,7 +41,12 @@ export function ClientZipMatcher() {
                 type="text"
                 maxLength={5}
                 value={zip}
-                onChange={(e) => { setZip(e.target.value.replace(/\D/g, "")); setDispatched(false); }}
+                onChange={(e) => {
+                  const nextZip = e.target.value.replace(/\D/g, "");
+                  setZip(nextZip);
+                  setDispatched(false);
+                  if (nextZip.length === 5) recordZipSearch(nextZip);
+                }}
                 placeholder="e.g. 33131"
                 className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold text-slate-900 focus:outline-none focus:border-blue-600"
               />
@@ -61,7 +65,10 @@ export function ClientZipMatcher() {
                   <button
                     key={t.key}
                     type="button"
-                    onClick={() => { setUrgency(t.key as any); setDispatched(false); }}
+                    onClick={() => {
+                      setUrgency(t.key as any);
+                      setDispatched(false);
+                    }}
                     className={"py-2.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer transition-all " + (urgency === t.key ? "bg-blue-600 text-white shadow-xs" : "text-slate-700 hover:text-slate-950")}
                   >
                     {t.label}
@@ -72,35 +79,67 @@ export function ClientZipMatcher() {
           </div>
 
           {validZip && (
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="text-xs font-extrabold text-emerald-700">
-                  ✓ Independently Verified Servers Active in ZIP {zip}
+            <div className="pt-4 border-t border-slate-200 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div className="text-xs font-extrabold text-emerald-700">
+                    ✓ Independently Verified Servers Active in ZIP {zip}
+                  </div>
+                  <div className="flex items-baseline gap-2 mt-1">
+                    <span className="text-3xl sm:text-4xl font-black text-slate-900">${activePrice}</span>
+                    <span className="text-xs font-bold text-slate-500">All-inclusive upfront serve rate • 100% paid to server</span>
+                  </div>
                 </div>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-3xl sm:text-4xl font-black text-slate-900">${activePrice}</span>
-                  <span className="text-xs font-bold text-slate-500">All-inclusive upfront serve rate • 100% paid to server</span>
-                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDispatched(true);
+                    recordDispatchEvent(zip, urgency, activePrice);
+                  }}
+                  className={"px-6 py-3.5 rounded-xl text-sm font-black cursor-pointer transition-all shadow-sm " + (dispatched ? "bg-emerald-600 text-white" : "bg-blue-600 hover:bg-blue-500 text-white")}
+                >
+                  {dispatched ? "✓ Broadcasted to Local Servers in " + zip : "Dispatch to Local Server Now →"}
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setDispatched(true)}
-                className={"px-6 py-3.5 rounded-xl text-sm font-black cursor-pointer transition-all shadow-sm " + (dispatched ? "bg-emerald-600 text-white" : "bg-blue-600 hover:bg-blue-500 text-white")}
-              >
-                {dispatched ? "✓ Broadcasted to Local Servers in " + zip : "Dispatch to Local Server Now →"}
-              </button>
+              {!dispatched && urgency !== "routine" && (
+                <div className="rounded-xl bg-blue-50/80 border border-blue-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-700 font-semibold">
+                    {urgency === "sameDay"
+                      ? `Not an emergency? Step down priority to save up to $${rates.sameDay - rates.routine}:`
+                      : `Flexible on timing? Switch to Routine (72h) and save $${rates.rush - rates.routine}:`}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {urgency === "sameDay" && (
+                      <button
+                        type="button"
+                        onClick={() => setUrgency("rush")}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-blue-300 text-blue-700 font-extrabold hover:bg-blue-100 cursor-pointer"
+                      >
+                        Rush (24h) • ${rates.rush}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setUrgency("routine")}
+                      className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-extrabold hover:bg-blue-500 cursor-pointer"
+                    >
+                      Routine (72h) • ${rates.routine}
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
       </div>
 
-      {/* How First-to-Accept Works */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-blue-600">1. 1-Click Upfront Quote</div>
           <div className="text-base font-black text-slate-900">No Waiting for Callbacks</div>
-          <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—with direct local pricing.</p>
+          <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—or switch priority speed anytime.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-emerald-600">2. On-Demand Instant Match</div>
