@@ -5,7 +5,7 @@ const ZIP_RATES: Record<string, { routine: number; rush: number; sameDay: number
   default: { routine: 75, rush: 135, sameDay: 195 },
 };
 
-export function ClientZipMatcher() {
+export function ClientZipAssigner() {
   const [zip, setZip] = useState("33131");
   const [urgency, setUrgency] = useState<"routine" | "rush" | "sameDay">("routine");
   const [dispatched, setDispatched] = useState(false);
@@ -19,15 +19,15 @@ export function ClientZipMatcher() {
       <div className="bg-[#090D16] text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
-            <span>⚡ On-Demand Instant Match • Live Tracking</span>
+            <span>⚡ South Florida Direct Assignment • Live Tracking</span>
             <span>•</span>
             <span>Independently Verified Servers</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Instant local dispatch with independently verified servers.
+            Automatically Assigned to a Local Vetted Server or Service Company.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Enter your service ZIP code for an instant upfront rate. Your serve broadcasts simultaneously to independently verified local servers—the first available server accepts immediately and keeps 100% of the fee.
+            Enter your South Florida service ZIP code for an instant upfront quote. Your serve is automatically assigned to a vetted local process server or service company—with zero markups and 100% of the fee going straight to the server.
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export function ClientZipMatcher() {
           <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—or switch priority speed anytime.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
-          <div className="text-xs font-black uppercase text-emerald-600">2. On-Demand Instant Match</div>
+          <div className="text-xs font-black uppercase text-emerald-600">2. South Florida Direct Assignment</div>
           <div className="text-base font-black text-slate-900">Fastest Local Acceptance</div>
           <p className="text-xs text-slate-600">Your order alerts all independently verified servers covering that ZIP code simultaneously. The first server to tap Accept locks the job.</p>
         </div>
