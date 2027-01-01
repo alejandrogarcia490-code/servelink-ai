@@ -5,7 +5,7 @@ const ZIP_RATES: Record<string, { routine: number; rush: number; sameDay: number
   default: { routine: 75, rush: 135, sameDay: 195 },
 };
 
-export function ClientZipAssigner() {
+export function ClientZipMatcher() {
   const [zip, setZip] = useState("33131");
   const [urgency, setUrgency] = useState<"routine" | "rush" | "sameDay">("routine");
   const [dispatched, setDispatched] = useState(false);
