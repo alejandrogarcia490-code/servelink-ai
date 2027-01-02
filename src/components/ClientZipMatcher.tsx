@@ -24,7 +24,7 @@ export function ClientZipMatcher() {
             <span>Independently Verified Servers</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Instant Process Server Assignment for Summonses, Subpoenas, Writs & All Court Documents.
+            Direct ZIP-Code Process Server Assignment for Summonses, Subpoenas, Writs & All Court Documents.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
             Enter your South Florida service ZIP code for an instant upfront quote on summonses, subpoenas, writs, eviction notices, and all litigation documents. Your serve is automatically assigned to a vetted local process server active in that exact venue—with live GPS diligence updates from first attempt to court-ready return.
