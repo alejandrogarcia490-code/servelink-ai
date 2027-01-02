@@ -167,7 +167,7 @@ export function ClientZipMatcher() {
                   </div>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-3xl sm:text-4xl font-black text-slate-900">${activePrice}</span>
-                    <span className="text-xs font-bold text-slate-500">All-inclusive upfront serve rate • 100% paid to server</span>
+                    <span className="text-xs font-bold text-slate-500">All-inclusive upfront serve rate • Direct local dispatch</span>
                   </div>
                 </div>
 
