@@ -8,6 +8,22 @@ const ZIP_RATES: Record<string, { routine: number; rush: number; sameDay: number
 export function ClientZipMatcher() {
   const [zip, setZip] = useState("33131");
   const [urgency, setUrgency] = useState<"routine" | "rush" | "sameDay">("routine");
+  const [pdfFiles, setPdfFiles] = useState<{ name: string; pages: number }[]>([]);
+  const totalPages = pdfFiles.reduce((acc, f) => acc + f.pages, 0);
+  const extraPages = Math.max(0, totalPages - 25);
+  const printFee = Number((extraPages * 0.25).toFixed(2));
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).slice(0, 12);
+    const parsed: { name: string; pages: number }[] = [];
+    for (const file of files) {
+      const buf = await file.arrayBuffer();
+      const text = new TextDecoder("latin1").decode(buf);
+      const matches = text.match(/\/Type\s*\/Page[^s]/g);
+      const pages = matches && matches.length > 0 ? matches.length : Math.max(1, Math.round(file.size / 45000));
+      parsed.push({ name: file.name, pages });
+    }
+    setPdfFiles((prev) => [...prev, ...parsed].slice(0, 12));
+  };
   const [dispatched, setDispatched] = useState(false);
 
   const validZip = /^\d{5}$/.test(zip.trim());
@@ -80,6 +96,40 @@ export function ClientZipMatcher() {
 
           {validZip && (
             <div className="pt-4 border-t border-slate-200 space-y-3">
+
+            <div className="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                    Step 2: Drop Court Documents for Auto Page-Count (PDF Reader)
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    Upload up to 12 PDFs (summonses, subpoenas, writs, eviction notices). First 25 pages printed free; $0.25/page thereafter.
+                  </p>
+                </div>
+                <label className="rounded-lg bg-slate-900 text-white px-3 py-1.5 text-xs font-bold hover:bg-slate-800 cursor-pointer">
+                  + Upload PDF Packet
+                  <input type="file" accept="application/pdf" multiple onChange={handlePdfUpload} className="hidden" />
+                </label>
+              </div>
+              {pdfFiles.length > 0 && (
+                <div className="pt-2 border-t border-slate-200 space-y-1.5 text-xs">
+                  {pdfFiles.map((f, idx) => (
+                    <div key={idx} className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                      <span className="font-semibold text-slate-800 truncate max-w-xs">{f.name}</span>
+                      <span className="font-bold text-slate-600">{f.pages} {f.pages === 1 ? "page" : "pages"}</span>
+                    </div>
+                  ))}
+                  <div className="flex flex-wrap items-center justify-between pt-1 font-bold text-slate-900">
+                    <span>Total Packet: {totalPages} pages ({extraPages} over 25 free)</span>
+                    <span className="text-emerald-700">
+                      Printing Overage: ${printFee.toFixed(2)} • Est. Total w/ Printing: ${((rates[urgency] || 0) + printFee).toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+  
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-extrabold text-emerald-700">

@@ -14,6 +14,8 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
   const [onboardSubmitted, setOnboardSubmitted] = useState(false);
   const [sigName, setSigName] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [accountType, setAccountType] = useState<"solo" | "company">("solo");
+  const [companyAttested, setCompanyAttested] = useState(false);
 
   const isClient = mode === "client";
 
@@ -458,10 +460,31 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (agreed && sigName.trim()) setOnboardSubmitted(true);
+                  if (agreed && sigName.trim() && (accountType === "solo" || companyAttested)) setOnboardSubmitted(true);
                 }}
                 className="space-y-3 text-xs"
               >
+                
+                <div>
+                  <label className="block font-bold text-slate-800 mb-1">Provider Account Type *</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAccountType("solo")}
+                      className={`py-2 px-3 rounded-lg border font-bold cursor-pointer ${accountType === "solo" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-300"}`}
+                    >
+                      Independent Solo Server
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAccountType("company")}
+                      className={`py-2 px-3 rounded-lg border font-bold cursor-pointer ${accountType === "company" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-300"}`}
+                    >
+                      Process Serving Company
+                    </button>
+                  </div>
+                </div>
+  
                 <div>
                   <label className="block font-bold text-slate-800 mb-1">Full Legal Name / Service Company Name *</label>
                   <input required type="text" className="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="e.g. John Doe / Apex Legal Process" />
@@ -500,10 +523,28 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                       className="mt-0.5"
                     />
                     <span>
-                      I agree to the <strong>ServeLink AI Independent Provider Participation, Hold Harmless &amp; Network Rules Agreement</strong>: I operate as an independent business, will execute serves directly without re-brokering, will post timely portal updates and return client calls, release ServeLink AI from fieldwork liability, and accept immediate suspension/ban for violations.
+                      I agree to the <strong>ServeLink AI Independent Provider Participation, Hold Harmless &amp; Network Rules Agreement</strong>: I operate as an independent business and will execute all assigned serves directly without transferring, assigning, or subcontracting any job to an unapproved third party. If I ever pass or assign a job to another individual, I assume 100% personal and legal liability for their actions, licensing validity, and any defective-service claims, and immediately forfeit my ServeLink AI account. I also agree to post timely portal updates, return client calls promptly, release ServeLink AI from fieldwork liability, and accept immediate suspension/ban without refund for violations.
                     </span>
                   </label>
                 </div>
+                
+                {accountType === "company" && (
+                  <div className="rounded-xl bg-amber-50 border border-amber-300 p-3 text-amber-950">
+                    <label className="flex items-start gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={companyAttested}
+                        onChange={(e) => setCompanyAttested(e.target.checked)}
+                        className="mt-0.5"
+                      />
+                      <span>
+                        <strong>Mandatory Company Staff Vetting Attestation:</strong> As an authorized representative of this process serving company, I formally attest that every field server assigned under our ServeLink AI account is directly supervised by our agency, holds an active judicial circuit license/appointment and surety bond in good standing, and has passed background vetting. Our company assumes full legal and vicarious responsibility for all staff actions.
+                      </span>
+                    </label>
+                  </div>
+                )}
+  
                 <div>
                   <label className="block font-bold text-slate-800 mb-1">Digital Signature (Type Full Legal Name) *</label>
                   <input
