@@ -8,21 +8,23 @@ const ZIP_RATES: Record<string, { routine: number; rush: number; sameDay: number
 export function ClientZipMatcher() {
   const [zip, setZip] = useState("33131");
   const [urgency, setUrgency] = useState<"routine" | "rush" | "sameDay">("routine");
-  const [pdfFiles, setPdfFiles] = useState<{ name: string; pages: number }[]>([]);
+  const [pdfFiles, setPdfFiles] = useState<{ name: string; pages: number; url: string }[]>([]);
   const totalPages = pdfFiles.reduce((acc, f) => acc + f.pages, 0);
   const extraPages = Math.max(0, totalPages - 25);
   const printFee = Number((extraPages * 0.25).toFixed(2));
   const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []).slice(0, 12);
-    const parsed: { name: string; pages: number }[] = [];
+    const parsed: { name: string; pages: number; url: string }[] = [];
     for (const file of files) {
       const buf = await file.arrayBuffer();
       const text = new TextDecoder("latin1").decode(buf);
       const matches = text.match(/\/Type\s*\/Page[^s]/g);
       const pages = matches && matches.length > 0 ? matches.length : Math.max(1, Math.round(file.size / 45000));
-      parsed.push({ name: file.name, pages });
+      const url = URL.createObjectURL(file);
+      parsed.push({ name: file.name, pages, url });
     }
     setPdfFiles((prev) => [...prev, ...parsed].slice(0, 12));
+    e.target.value = "";
   };
   const [dispatched, setDispatched] = useState(false);
 
@@ -113,13 +115,41 @@ export function ClientZipMatcher() {
                 </label>
               </div>
               {pdfFiles.length > 0 && (
-                <div className="pt-2 border-t border-slate-200 space-y-1.5 text-xs">
+                <div className="pt-3 mt-2 border-t border-slate-200 space-y-2 text-xs">
+                  <div className="font-extrabold text-emerald-700 uppercase tracking-wider">
+                    ✓ {pdfFiles.length} {pdfFiles.length === 1 ? "Document" : "Documents"} Loaded ({totalPages} Total Pages)
+                  </div>
                   {pdfFiles.map((f, idx) => (
-                    <div key={idx} className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200">
-                      <span className="font-semibold text-slate-800 truncate max-w-xs">{f.name}</span>
-                      <span className="font-bold text-slate-600">{f.pages} {f.pages === 1 ? "page" : "pages"}</span>
+                    <div key={idx} className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-slate-300 shadow-xs">
+                      <span className="font-bold text-slate-900 truncate max-w-xs">{f.name}</span>
+                      <div className="flex items-center gap-3">
+                        <span className="font-bold text-slate-600">{f.pages} {f.pages === 1 ? "page" : "pages"}</span>
+                        <a
+                          href={f.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline font-extrabold"
+                        >
+                          View PDF
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setPdfFiles((prev) => prev.filter((_, i) => i !== idx))}
+                          className="text-rose-600 hover:text-rose-800 font-bold cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </div>
                   ))}
+                  <div className="flex flex-wrap items-center justify-between pt-2 border-t border-slate-200 font-extrabold text-slate-950">
+                    <span>Total Packet: {totalPages} pages ({extraPages} over 25 free)</span>
+                    <span className="text-emerald-700">
+                      Printing Overage: ${printFee.toFixed(2)} • Est. Total w/ Printing: ${((rates[urgency] || 0) + printFee).toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              )}
                   <div className="flex flex-wrap items-center justify-between pt-1 font-bold text-slate-900">
                     <span>Total Packet: {totalPages} pages ({extraPages} over 25 free)</span>
                     <span className="text-emerald-700">
