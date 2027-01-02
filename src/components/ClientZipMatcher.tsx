@@ -19,12 +19,12 @@ export function ClientZipMatcher() {
       <div className="bg-[#090D16] text-white rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-xl">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
-            <span>⚡ South Florida Direct Assignment • Live Tracking</span>
+            <span>⚡ Direct Legal Process Serving Dispatch • South Florida • Live Tracking</span>
             <span>•</span>
             <span>Independently Verified Servers</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Automatically Assigned to a Vetted Local Process Server.
+            Instant Process Server Assignment for Summonses, Subpoenas, Writs & All Court Documents.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
             Enter your South Florida service ZIP code for an instant upfront quote on summonses, subpoenas, writs, eviction notices, and all litigation documents. Your serve is automatically assigned to a vetted local process server active in that exact venue—with live GPS diligence updates from first attempt to court-ready return.
@@ -142,14 +142,14 @@ export function ClientZipMatcher() {
           <p className="text-xs text-slate-600">See your exact Routine, Rush, or Same-Day serve price immediately by ZIP code—or switch priority speed anytime.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
-          <div className="text-xs font-black uppercase text-emerald-600">2. South Florida Direct Assignment</div>
+          <div className="text-xs font-black uppercase text-emerald-600">2. Direct Legal Process Serving Dispatch • South Florida</div>
           <div className="text-base font-black text-slate-900">Fastest Local Acceptance</div>
           <p className="text-xs text-slate-600">Your order alerts all independently verified servers covering that ZIP code simultaneously. The first server to tap Accept locks the job.</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-1.5">
           <div className="text-xs font-black uppercase text-slate-800">3. Verified Proof of Delivery</div>
-          <div className="text-base font-black text-slate-900">Motivated Local Professionals</div>
-          <p className="text-xs text-slate-600">Because ServeLink AI takes $0 commission from the serve fee, independently verified servers prioritize your paper immediately.</p>
+          <div className="text-base font-black text-slate-900">Court-Ready Return & Diligence Proof</div>
+          <p className="text-xs text-slate-600">Download notarized, Florida-statute-compliant Returns of Service, GPS-stamped attempt logs, and unified matter-number receipts—ready for immediate court e-filing.</p>
         </div>
       </div>
     </section>
