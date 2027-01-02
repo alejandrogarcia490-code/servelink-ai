@@ -109,10 +109,10 @@ export function ClientZipMatcher() {
                     Upload up to 12 PDFs (summonses, subpoenas, writs, eviction notices). First 25 pages printed free; $0.25/page thereafter.
                   </p>
                 </div>
-                <label className="rounded-lg bg-slate-900 text-white px-3 py-1.5 text-xs font-bold hover:bg-slate-800 cursor-pointer">
+                <div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => setPdfFiles((prev) => [...prev, { name: "Sample_Summons_and_Complaint.pdf", pages: 32, url: "#" }].slice(0, 12))} className="rounded-lg border border-slate-300 bg-white text-slate-800 px-3 py-1.5 text-xs font-bold hover:bg-slate-100 cursor-pointer">+ Test Sample PDF (32 pgs)</button><label className="rounded-lg bg-slate-900 text-white px-3 py-1.5 text-xs font-bold hover:bg-slate-800 cursor-pointer">
                   + Upload PDF Packet
                   <input type="file" accept="application/pdf" multiple onChange={handlePdfUpload} className="hidden" />
-                </label>
+                </label></div>
               </div>
               {pdfFiles.length > 0 && (
                 <div className="pt-3 mt-2 border-t border-slate-200 space-y-2 text-xs">
