@@ -26,10 +26,10 @@ export function ServerOnboarding() {
             You do the driving, the knocking, and the waiting. Keep what you actually earn.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base">
-            You pay for your annual license, surety bond, certification exams, gas, and vehicle upkeep—and you take the risks at the front door with evasive servees. Yet agencies routinely pay field servers just <strong>$15 to $30</strong> while keeping the rest. ServeLink AI puts independent servers back in control so you keep <strong>every dollar of your Routine, Rush, and Same-Day fees</strong>.
+            You do the legwork—now keep <strong>100% of the fee</strong> on every single job you knock out, from sunup to sundown. Nobody understands the grind of process serving like the person out in the field. You&apos;re on the road before dawn and still knocking on doors long after dark—tracking down evasive subjects, facing hostile defendants, making repeated attempts, and questioning neighbors, while forwarding companies demand private-investigator-style results on process-server pay. At the same time, every mile, tank of gas, toll, printed page, vehicle repair, annual license fee, and certification exam comes straight out of your own wallet. Stop handing the lion&apos;s share of your fee to companies that never step foot on a porch—claim your ZIP-code zones, set your own prices, and keep <strong>every single dollar</strong>.
           </p>
           <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-xs sm:text-sm text-amber-300 font-bold">
-            ✓ Total Win-Win: Keep working with all your existing agencies and law firm clients—use ServeLink AI to add direct, zero-commission serves right along your daily route.
+            ✓ Total Win-Win: Keep working with all your existing forwarding companies and law firm clients—use ServeLink AI to add direct, direct, 100%-payout serves right along your daily route.
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export function ServerOnboarding() {
           <div className="grid grid-cols-2 gap-4 pt-1">
             {/* Left Vertical Bar */}
             <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 flex flex-col justify-between">
-              <div className="text-[11px] font-bold text-slate-400 text-center mb-2">Typical Agency Pay</div>
+              <div className="text-[11px] font-bold text-slate-400 text-center mb-2">Typical Forwarding Pay</div>
               <div className="h-44 w-full bg-slate-900 rounded-lg border border-dashed border-slate-700 flex flex-col justify-end overflow-hidden">
                 <div className="flex-1 flex items-center justify-center text-[10px] font-bold text-slate-500 px-2 text-center">
                   Kept by Agency (~{100 - typicalPct}%)
@@ -127,7 +127,7 @@ export function ServerOnboarding() {
           <h3 className="text-xl font-black text-slate-900">Up to 20 ZIP Codes + Tax Pack</h3>
           <ul className="space-y-2 text-sm text-slate-600">
             <li>✓ County-wide coverage across up to 20 ZIP codes</li>
-            <li>✓ Keep 100% of every serve fee—zero per-job commission</li>
+            <li>✓ Keep 100% of every serve fee—zero per-job forwarding split</li>
             <li>✓ Includes Year-End CPA Tax &amp; 1099 Accounting Export Pack</li>
             <li>✓ Priority multi-server team dispatch routing</li>
           </ul>

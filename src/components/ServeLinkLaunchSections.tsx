@@ -6,7 +6,6 @@ interface Props {
 }
 
 export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
-  const [autoPay, setAutoPay] = useState(true);
   const [caseTab, setCaseTab] = useState<"active" | "history">("active");
   const [caseQuery, setCaseQuery] = useState("");
   const [showOnboarding, setShowOnboarding] = useState(false);
@@ -75,7 +74,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
             </h2>
             <p className="text-slate-300 text-sm mt-1">
               {isClient
-                ? "100% free for law firms & paralegals — direct local dispatch with zero markups."
+                ? "100% free portal access for law firms & paralegals — direct local dispatch at transparent upfront rates."
                 : "Phased expansion across Florida and nationwide rolling out next. Claim your ZIP codes early before your area fills up."}
             </p>
           </div>
@@ -104,19 +103,46 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
 
       {/* ================= CLIENT / LAW FIRM ONLY VIEW ================= */}
       {isClient && (
-        <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm">
-          <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
-            For Law Firms &amp; Paralegals • 100% Free to Use
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
-            Never Rely on Just One Process Server or Service Company Again
-          </h2>
-          <p className="mt-3 text-slate-700 text-sm sm:text-base leading-relaxed">
-            Every job submitted on ServeLink AI is <strong>Automatically Assigned to a Local Vetted Server or Service Company</strong> active in that exact ZIP code across Miami-Dade, Broward, Palm Beach, and Monroe counties—giving your firm instant backup coverage, <strong>1-Click PDF Drop &amp; Auto Page-Count Quoting</strong>, <strong>One Unified Case-Number Ledger</strong>, and <strong>GPS-Timestamped Attempt Logs</strong>.
-          </p>
+        <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+          <div>
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
+              For Law Firms, Counsel &amp; Litigation Paralegals • 100% Free Portal Access
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
+              Eliminate Single-Source Bottlenecks Across Your Litigation Docket
+            </h2>
+            <p className="mt-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Time-sensitive pleadings, witness subpoenas, and statutory service deadlines cannot afford single-point delays. ServeLink AI connects your firm directly to an active, multi-provider bench of vetted South Florida process servers and local service companies across Miami-Dade, Broward, Palm Beach, and Monroe counties—so every filing is <strong>Automatically Assigned to a Vetted Local Provider</strong> in that exact ZIP code.
+            </p>
+
+            {/* 3 Legal-Focused Steps for Law Firms */}
+            <div className="grid md:grid-cols-3 gap-4 mt-6">
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
+                <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 1 • Instant Intake</div>
+                <h3 className="font-bold text-slate-950 mt-1">Drop Pleadings &amp; Lock Upfront Rates</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Upload your summons or subpoena packet for automatic page counting, ZIP-code rate verification, and instant matter-number logging.
+                </p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
+                <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 2 • Statutory Execution</div>
+                <h3 className="font-bold text-slate-950 mt-1">Direct Assignment to Vetted Field Counsel Support</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Your pleading is routed immediately to a credentialed local server or agency active in the target venue—with live GPS attempt diligence and direct phone access.
+                </p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
+                <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 3 • Court-Ready Proof</div>
+                <h3 className="font-bold text-slate-950 mt-1">Archived Return of Service &amp; Unified Ledger</h3>
+                <p className="text-sm text-slate-600 mt-1">
+                  Download executed Returns of Service, timestamped diligence logs, and consolidated firm receipts under one case-tagged audit trail—while 100% of your fee goes straight to the server doing the work.
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Self-Serve Law Firm Active Jobs & History Portal */}
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
                 <h3 className="font-bold text-slate-950 text-base">
@@ -181,20 +207,13 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
       {/* ================= PROCESS SERVER ONLY VIEW ================= */}
       {!isClient && (
         <>
-          {/* Final Locked-In Founder's Cut Hero Pitch */}
           <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">
-              100% Fee Retention • Zero Commission Cuts
+              How ServeLink AI Works for Independent Servers &amp; Local Companies
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 leading-tight">
-              Finally—process servers can keep 100% of the fee on every single job you knock out, from sunup to sundown.
+            <h2 className="text-2xl font-extrabold text-slate-950">
+              Three Simple Steps to Direct Jobs &amp; 100% Fee Retention
             </h2>
-            <p className="mt-4 text-slate-700 leading-relaxed text-base">
-              Nobody understands the grind of process serving like the person out in the field. You&apos;re on the road before dawn and still knocking on doors long after dark—tracking down evasive subjects, facing hostile defendants, making repeated attempts, and questioning neighbors, while forwarding companies demand private-investigator-style results on process-server pay. At the same time, every mile, tank of gas, toll, printed page, vehicle repair, annual license fee, and certification exam comes straight out of your own wallet.
-            </p>
-            <p className="mt-4 text-slate-900 font-semibold leading-relaxed text-base">
-              Why keep handing the lion&apos;s share of the fee to companies that never step foot on a porch while you do all the heavy lifting? With <span className="text-amber-600 font-bold">ServeLink AI</span>, you claim your ZIP-code zones, set your own prices, and get hired directly by law firms and clients—giving every serve 100% effort because you keep 100% of the pay.
-            </p>
 
             {/* 3 Steps + Zero Restrictions + 60-Day Protection */}
             <div className="grid md:grid-cols-3 gap-4 mt-8">
@@ -209,7 +228,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 <div className="text-xs font-extrabold text-amber-600 uppercase">Step 2</div>
                 <h3 className="font-bold text-slate-950 mt-1">Receive Direct Jobs Automatically</h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Law firms submit serves by ZIP code and jobs are automatically assigned to a vetted local server—no bidding wars.
+                  Law firms submit serves by ZIP code and jobs are automatically assigned to a vetted local server—no bidding wars or fee splits.
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
@@ -241,40 +260,34 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
             </div>
           </section>
 
-          {/* Membership Tiers ($59 / $89 / $125 Final With Auto-Pay) */}
+          {/* Membership Tiers — Flat $10 Auto-Pay Discount Landing on $59 / $89 / $125 */}
           <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-              <div>
-                <h2 className="text-2xl font-extrabold text-slate-950">
-                  Simple Flat Membership Tiers — Keep 100% of Every Serve
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Includes a live <strong>Open &amp; Closed Jobs + Real-Time 100% Earnings Dashboard</strong> on every plan.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAutoPay(!autoPay)}
-                className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-white px-4 py-2 text-xs font-bold cursor-pointer"
-              >
-                <span>{autoPay ? "Auto-Pay Discount Active (Save up to $10/mo)" : "Showing Standard Monthly Rates"}</span>
-                <span className="rounded-full bg-amber-400 text-slate-950 px-2 py-0.5">Toggle</span>
-              </button>
+            <div className="mb-6">
+              <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-2">
+                Save $10/Mo Across Every Plan With Auto-Pay
+              </span>
+              <h2 className="text-2xl font-extrabold text-slate-950">
+                Simple Flat Membership Tiers — Keep 100% of Every Serve
+              </h2>
+              <p className="text-sm text-slate-600 mt-1">
+                Every tier includes a live <strong>Open &amp; Closed Jobs + Real-Time 100% Earnings Dashboard</strong> and a flat <strong>$10/month Auto-Pay discount</strong>.
+              </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
+              {/* Solo Server: $69 -> $59 with Auto-Pay */}
               <div className="rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-slate-950">Solo Server</h3>
                   <p className="text-xs text-slate-500 mt-1">Independent servers claiming local ZIP codes</p>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-slate-950">${autoPay ? "59" : "64"}</span>
-                    <span className="text-sm text-slate-500">/mo</span>
-                    {autoPay && (
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        $64/mo without Auto-Pay
-                      </span>
-                    )}
+                  <div className="mt-4">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-extrabold text-slate-950">$59</span>
+                      <span className="text-sm font-semibold text-slate-600">/mo with Auto-Pay</span>
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      Regularly <span className="line-through">$69/mo</span> • <strong>Save $10/mo</strong>
+                    </div>
                   </div>
                   <ul className="mt-4 space-y-2 text-sm text-slate-700">
                     <li>✓ Primary local ZIP-code zones</li>
@@ -293,6 +306,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 </button>
               </div>
 
+              {/* Pro Server: $99 -> $89 with Auto-Pay */}
               <div className="rounded-2xl border-2 border-amber-400 bg-amber-50/30 p-6 flex flex-col justify-between relative">
                 <span className="absolute -top-3 right-4 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-0.5 uppercase">
                   Most Popular
@@ -300,14 +314,14 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 <div>
                   <h3 className="text-lg font-bold text-slate-950">Pro Server + Tax Tally</h3>
                   <p className="text-xs text-slate-500 mt-1">Full-time servers wanting deadline alerts &amp; 1-click tax prep</p>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-slate-950">${autoPay ? "89" : "99"}</span>
-                    <span className="text-sm text-slate-500">/mo</span>
-                    {autoPay && (
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        $99/mo without Auto-Pay
-                      </span>
-                    )}
+                  <div className="mt-4">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-extrabold text-slate-950">$89</span>
+                      <span className="text-sm font-semibold text-slate-600">/mo with Auto-Pay</span>
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      Regularly <span className="line-through">$99/mo</span> • <strong>Save $10/mo</strong>
+                    </div>
                   </div>
                   <ul className="mt-4 space-y-2 text-sm text-slate-700">
                     <li>✓ Everything in Solo Server + expanded ZIPs</li>
@@ -325,18 +339,19 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 </button>
               </div>
 
+              {/* Multi-Zone Partner: $135 -> $125 with Auto-Pay */}
               <div className="rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
                 <div>
                   <h3 className="text-lg font-bold text-slate-950">Multi-Zone Partner</h3>
                   <p className="text-xs text-slate-500 mt-1">Veteran servers &amp; local process serving companies</p>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-slate-950">${autoPay ? "125" : "135"}</span>
-                    <span className="text-sm text-slate-500">/mo</span>
-                    {autoPay && (
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        $135/mo without Auto-Pay
-                      </span>
-                    )}
+                  <div className="mt-4">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-extrabold text-slate-950">$125</span>
+                      <span className="text-sm font-semibold text-slate-600">/mo with Auto-Pay</span>
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      Regularly <span className="line-through">$135/mo</span> • <strong>Save $10/mo</strong>
+                    </div>
                   </div>
                   <ul className="mt-4 space-y-2 text-sm text-slate-700">
                     <li>✓ Maximum multi-ZIP &amp; multi-county slots</li>
