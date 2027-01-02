@@ -27,7 +27,7 @@ export function ClientZipMatcher() {
             Automatically Assigned to a Vetted Local Process Server.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Enter your South Florida service ZIP code for an instant upfront quote. Your serve is automatically assigned to a vetted local process server active in that exact venue—with live GPS diligence updates from first attempt to signed return.
+            Enter your South Florida service ZIP code for an instant upfront quote on summonses, subpoenas, writs, eviction notices, and all litigation documents. Your serve is automatically assigned to a vetted local process server active in that exact venue—with live GPS diligence updates from first attempt to court-ready return.
           </p>
         </div>
 

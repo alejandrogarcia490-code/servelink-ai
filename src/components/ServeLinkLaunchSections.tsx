@@ -112,7 +112,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
               Eliminate Single-Source Bottlenecks Across Your Litigation Docket
             </h2>
             <p className="mt-3 text-slate-700 text-sm sm:text-base leading-relaxed">
-              Time-sensitive pleadings, witness subpoenas, and statutory service deadlines cannot afford single-point delays. ServeLink AI connects your firm directly to an active, multi-server bench of vetted South Florida process servers across Miami-Dade, Broward, Palm Beach, and Monroe counties—so every filing is <strong>Automatically Assigned to a Vetted Local Server</strong> in that exact ZIP code.
+              Time-sensitive summonses, subpoenas, writs, eviction notices, complaints, and all litigation documents cannot afford single-point delays. ServeLink AI connects your firm directly to an active, multi-server bench of vetted South Florida process servers across Miami-Dade, Broward, Palm Beach, and Monroe counties—so every filing is <strong>Automatically Assigned to a Vetted Local Server</strong> in that exact ZIP code.
             </p>
 
             {/* 3 Legal-Focused Steps for Law Firms */}
@@ -121,7 +121,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 1 • Instant Intake</div>
                 <h3 className="font-bold text-slate-950 mt-1">Drop Pleadings &amp; Lock Upfront Rates</h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Upload your summons or subpoena packet for automatic page counting, ZIP-code rate verification, and instant matter-number logging.
+                  Upload your summonses, subpoenas, writs, eviction notices, or any litigation packet for automatic page counting, ZIP-code rate verification, and instant matter-number logging.
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
@@ -135,8 +135,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 3 • Court-Ready Proof</div>
                 <h3 className="font-bold text-slate-950 mt-1">Archived Return of Service &amp; Unified Ledger</h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Download executed Returns of Service, timestamped diligence logs, and consolidated firm receipts under one case-tagged audit trail—built to keep your litigation docket moving without chasing down status calls.
-                </p>
+                  Download notarized, Florida-statute-compliant Returns of Service, GPS-stamped attempt logs, and unified matter-number billing records in one click—eliminating status-chasing phone calls and keeping every file ready for court hearings and e-filing.</p>
               </div>
             </div>
           </div>
