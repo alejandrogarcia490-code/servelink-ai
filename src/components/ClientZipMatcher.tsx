@@ -24,10 +24,10 @@ export function ClientZipMatcher() {
             <span>Independently Verified Servers</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Automatically Assigned to a Local Vetted Server or Service Company.
+            Automatically Assigned to a Vetted Local Process Server.
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Enter your South Florida service ZIP code for an instant upfront quote. Your serve is automatically assigned to a vetted local process server or service company—with zero markups and 100% of the fee going straight to the server.
+            Enter your South Florida service ZIP code for an instant upfront quote. Your serve is automatically assigned to a vetted local process server active in that exact venue—with live GPS diligence updates from first attempt to signed return.
           </p>
         </div>
 

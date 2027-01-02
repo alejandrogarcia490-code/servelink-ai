@@ -74,7 +74,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
             </h2>
             <p className="text-slate-300 text-sm mt-1">
               {isClient
-                ? "100% free portal access for law firms & paralegals — direct local dispatch at transparent upfront rates."
+                ? "100% free portal access for law firms & paralegals — instant ZIP-code routing with upfront court-ready rates."
                 : "Phased expansion across Florida and nationwide rolling out next. Claim your ZIP codes early before your area fills up."}
             </p>
           </div>
@@ -112,7 +112,7 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
               Eliminate Single-Source Bottlenecks Across Your Litigation Docket
             </h2>
             <p className="mt-3 text-slate-700 text-sm sm:text-base leading-relaxed">
-              Time-sensitive pleadings, witness subpoenas, and statutory service deadlines cannot afford single-point delays. ServeLink AI connects your firm directly to an active, multi-provider bench of vetted South Florida process servers and local service companies across Miami-Dade, Broward, Palm Beach, and Monroe counties—so every filing is <strong>Automatically Assigned to a Vetted Local Provider</strong> in that exact ZIP code.
+              Time-sensitive pleadings, witness subpoenas, and statutory service deadlines cannot afford single-point delays. ServeLink AI connects your firm directly to an active, multi-server bench of vetted South Florida process servers across Miami-Dade, Broward, Palm Beach, and Monroe counties—so every filing is <strong>Automatically Assigned to a Vetted Local Server</strong> in that exact ZIP code.
             </p>
 
             {/* 3 Legal-Focused Steps for Law Firms */}
@@ -128,14 +128,14 @@ export default function ServeLinkLaunchSections({ mode, setMode }: Props) {
                 <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 2 • Statutory Execution</div>
                 <h3 className="font-bold text-slate-950 mt-1">Direct Assignment to Vetted Field Counsel Support</h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Your pleading is routed immediately to a credentialed local server or agency active in the target venue—with live GPS attempt diligence and direct phone access.
+                  Your pleading is routed immediately to a credentialed local server active in the target venue—with live GPS attempt diligence and direct phone access.
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 border border-slate-200 p-5">
                 <div className="text-xs font-extrabold text-emerald-700 uppercase">Step 3 • Court-Ready Proof</div>
                 <h3 className="font-bold text-slate-950 mt-1">Archived Return of Service &amp; Unified Ledger</h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Download executed Returns of Service, timestamped diligence logs, and consolidated firm receipts under one case-tagged audit trail—while 100% of your fee goes straight to the server doing the work.
+                  Download executed Returns of Service, timestamped diligence logs, and consolidated firm receipts under one case-tagged audit trail—built to keep your litigation docket moving without chasing down status calls.
                 </p>
               </div>
             </div>

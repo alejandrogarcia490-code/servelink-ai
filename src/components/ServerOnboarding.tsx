@@ -22,11 +22,9 @@ export function ServerOnboarding() {
             <span>•</span>
             <span>No Exclusivity — Keep Your Current Agencies</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            You do the driving, the knocking, and the waiting. Keep what you actually earn.
-          </h1>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">Your Territory. Your Rates. <span className="text-amber-400">100% of Every Service Fee</span> in Your Pocket.</h1>
           <p className="text-slate-300 text-sm sm:text-base">
-            You do the legwork—now keep <strong>100% of the fee</strong> on every single job you knock out, from sunup to sundown. Nobody understands the grind of process serving like the person out in the field. You&apos;re on the road before dawn and still knocking on doors long after dark—tracking down evasive subjects, facing hostile defendants, making repeated attempts, and questioning neighbors, while forwarding companies demand private-investigator-style results on process-server pay. At the same time, every mile, tank of gas, toll, printed page, vehicle repair, annual license fee, and certification exam comes straight out of your own wallet. Stop handing the lion&apos;s share of your fee to companies that never step foot on a porch—claim your ZIP-code zones, set your own prices, and keep <strong>every single dollar</strong>.
+            Real process serving isn&apos;t a desk job—it&apos;s early mornings before sunrise, late nights knocking on residential doors, evasive subjects, hostile defendants, repeated attempts, and talking to neighbors to get the job done. Yet forwarding companies routinely demand private-investigator-style legwork while paying you a fraction of what they bill the client—leaving you to cover the gas, tolls, vehicle wear and tear, printing, annual license fees, and certification exams on your own. <strong>ServeLink AI</strong> puts you back in the driver&apos;s seat: claim your ZIP-code zones, set your own rates, and get hired directly by law firms and clients so you keep <strong>100% of what you earn</strong> on every serve.
           </p>
           <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-4 py-3 text-xs sm:text-sm text-amber-300 font-bold">
             ✓ Total Win-Win: Keep working with all your existing forwarding companies and law firm clients—use ServeLink AI to add direct, direct, 100%-payout serves right along your daily route.
