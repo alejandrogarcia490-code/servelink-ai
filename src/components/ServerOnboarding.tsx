@@ -7,6 +7,26 @@ const TIER_RATES = {
 };
 
 export function ServerOnboarding() {
+  const [claimedZips, setClaimedZips] = useState<string[]>(["33130", "33131", "33139", "33149", "33301", "33401", "33040"]);
+  const [newZipInput, setNewZipInput] = useState("");
+  const [customRoutine, setCustomRoutine] = useState("65");
+  const [customRush, setCustomRush] = useState("130");
+  const [customSameDay, setCustomSameDay] = useState("195");
+  const [customPrintPerPage, setCustomPrintPerPage] = useState("0.15");
+  const [customSurveillance, setCustomSurveillance] = useState("85");
+  const [customExtraAttempt, setCustomExtraAttempt] = useState("45");
+  const [paymentLink, setPaymentLink] = useState("");
+  const [routingPriority, setRoutingPriority] = useState<"primary" | "overflow">("primary");
+  const [rateSaved, setRateSaved] = useState(false);
+
+  const handleAddZip = () => {
+    const clean = newZipInput.replace(/\D/g, "").slice(0, 5);
+    if (clean.length === 5 && !claimedZips.includes(clean)) {
+      setClaimedZips([...claimedZips, clean]);
+      setNewZipInput("");
+      setRateSaved(false);
+    }
+  };
   const [tier, setTier] = useState<"routine" | "rush" | "sameDay">("routine");
   const current = TIER_RATES[tier];
   const extraPerServe = current.serveLinkFull - current.typicalPayout;
@@ -134,6 +154,257 @@ export function ServerOnboarding() {
           </button>
         </div>
       </div>
-    </section>
+    
+      {/* Interactive Custom Rate Card, Claimed ZIP Zones & Direct Payment Link Builder */}
+      <div className="rounded-3xl bg-white text-slate-900 p-6 sm:p-8 shadow-xl border border-slate-200 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span className="inline-block text-xs font-black uppercase tracking-wider text-amber-600">
+              Your Territory • Your Pricing Rules
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-950 mt-0.5">
+              My Custom Rate Card, Claimed ZIP Zones &amp; Direct Payment Link
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Set your exact fees across South Florida and connect your own payment link—clients pay you 100% directly.
+            </p>
+          </div>
+          <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 text-xs font-extrabold">
+            100% Direct-to-Server Payout
+          </span>
+        </div>
+
+        {/* Claimed ZIP-Code Zones */}
+        <div className="space-y-2.5">
+          <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+            1. Claimed South Florida Service ZIP Codes ({claimedZips.length} Active)
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {claimedZips.map((z) => (
+              <span
+                key={z}
+                className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 text-white px-3 py-1 text-xs font-bold"
+              >
+                {z}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setClaimedZips(claimedZips.filter((item) => item !== z));
+                    setRateSaved(false);
+                  }}
+                  className="text-amber-400 hover:text-amber-300 font-black cursor-pointer"
+                  title="Remove ZIP"
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={5}
+              value={newZipInput}
+              onChange={(e) => setNewZipInput(e.target.value)}
+              placeholder="Add 5-digit ZIP (e.g. 33156)"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold w-48"
+            />
+            <button
+              type="button"
+              onClick={handleAddZip}
+              className="rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-bold hover:bg-slate-800 cursor-pointer"
+            >
+              + Add ZIP Zone
+            </button>
+          </div>
+        </div>
+
+        {/* Service Speed & Add-On Rate Inputs */}
+        <div className="space-y-2.5">
+          <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+            2. Your Custom Service &amp; Add-On Rates (USD)
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Routine (1st Attempt ≤ 72h)</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  value={customRoutine}
+                  onChange={(e) => {
+                    setCustomRoutine(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Rush (1st Attempt ≤ 24h)</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  value={customRush}
+                  onChange={(e) => {
+                    setCustomRush(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Same-Day (1st Attempt Same Day)</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  value={customSameDay}
+                  onChange={(e) => {
+                    setCustomSameDay(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Printing (Per Page Over 50 Free)</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  value={customPrintPerPage}
+                  onChange={(e) => {
+                    setCustomPrintPerPage(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Surveillance / Waiting (Per Hr)</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  value={customSurveillance}
+                  onChange={(e) => {
+                    setCustomSurveillance(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div className="font-bold text-slate-700">Extra Attempt / Additional Address</div>
+              <div className="mt-1 flex items-center gap-1">
+                <span className="font-black text-slate-500">$</span>
+                <input
+                  type="number"
+                  value={customExtraAttempt}
+                  onChange={(e) => {
+                    setCustomExtraAttempt(e.target.value);
+                    setRateSaved(false);
+                  }}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-extrabold text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Direct Payment Link & Routing Priority */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div>
+            <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+              3. Your Direct Client Payment Link (PayLegal, Stripe, etc.)
+            </label>
+            <input
+              type="url"
+              value={paymentLink}
+              onChange={(e) => {
+                setPaymentLink(e.target.value);
+                setRateSaved(false);
+              }}
+              placeholder="https://paylegal.com"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-semibold"
+            />
+            <p className="text-[11px] text-slate-500 mt-1">
+              ServeLink AI never touches your serve fees—clients pay your link directly.
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1">
+              4. Zone Dispatch Priority Mode
+            </label>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setRoutingPriority("primary");
+                  setRateSaved(false);
+                }}
+                className={`rounded-xl border-2 p-2.5 text-left font-bold cursor-pointer ${
+                  routingPriority === "primary"
+                    ? "border-slate-950 bg-slate-900 text-white"
+                    : "border-slate-200 bg-slate-50 text-slate-800"
+                }`}
+              >
+                <div>Standard Member</div>
+                <div className="text-[11px] font-normal opacity-80">First pick in claimed ZIPs</div>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRoutingPriority("overflow");
+                  setRateSaved(false);
+                }}
+                className={`rounded-xl border-2 p-2.5 text-left font-bold cursor-pointer ${
+                  routingPriority === "overflow"
+                    ? "border-amber-500 bg-amber-50 text-amber-950"
+                    : "border-slate-200 bg-slate-50 text-slate-800"
+                }`}
+              >
+                <div>Last-Resort Overflow</div>
+                <div className="text-[11px] font-normal opacity-80">Covers unclaimed ZIPs only</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Save Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <div className="text-xs text-slate-600">
+            Active Summary: <strong>${customRoutine}</strong> Routine / <strong>${customRush}</strong> Rush /{" "}
+            <strong>${customSameDay}</strong> Same-Day across <strong>{claimedZips.length} ZIPs</strong>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRateSaved(true)}
+            className="rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-6 py-2.5 shadow cursor-pointer"
+          >
+            Save My Rate Card &amp; ZIP Zones
+          </button>
+        </div>
+
+        {rateSaved && (
+          <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-3.5 text-xs text-emerald-950">
+            <strong>Rate Card &amp; Zones Saved!</strong> Your custom rates (<strong>${customRoutine}</strong> Routine,{" "}
+            <strong>${customRush}</strong> Rush, <strong>${customSameDay}</strong> Same-Day,{" "}
+            <strong>${customPrintPerPage}/pg</strong> over 50 pages) and <strong>{claimedZips.length} South Florida ZIP zones</strong>{" "}
+            are locked in under <strong>{routingPriority === "primary" ? "Standard Member Priority" : "Last-Resort Overflow Coverage"}</strong>.
+          </div>
+        )}
+      </div>
+  
+</section>
   );
 }
